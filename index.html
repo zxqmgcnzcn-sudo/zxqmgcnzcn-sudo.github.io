@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Strike — Digital Artwork</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #000000);
+        background-size: 300% 300%;
+        animation: gradientFlow 12s ease infinite;
+        color: #f2f2f2;
+      }
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        width: 80%;
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 20px;
+        backdrop-filter: blur(10px);
+        background-color: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      h1,
+      h2 {
+        text-align: center;
+        font-weight: 300;
+        letter-spacing: 2px;
+      }
+
+      .typing {
+        font-size: 1.25rem;
+        white-space: pre-line;
+        border-left: 3px solid #fff;
+        padding-left: 10px;
+        animation: cursor 0.7s infinite;
+      }
+      @keyframes cursor {
+        0% {
+          border-color: transparent;
+        }
+        50% {
+          border-color: white;
+        }
+        100% {
+          border-color: transparent;
+        }
+      }
+
+      p {
+        line-height: 1.7;
+        font-size: 1.05rem;
+      }
+
+      .section {
+        margin-top: 40px;
+      }
+
+      .highlight {
+        color: #8ab4ff;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>48-Hour Media Strike</h1>
+      <h2>luyu wen 94402610</h2>
+
+      <div class="typing" id="typingText"></div>
+
+      <div class="section">
+        <h2>My Media Strike Experience</h2>
+        <p>
+          For my 48-hour media strike, I chose to stop using
+          <span class="highlight">TikTok</span>, the platform I rely on the most
+          for entertainment, information, and emotional distraction. I didn’t
+          realize how deeply TikTok shaped my daily rhythm until I tried to
+          remove it. The first several hours felt like I had lost a background
+          soundtrack of constant stimulation. My hands instinctively reached for
+          the app, even when I consciously knew it wasn’t there for me to open.
+        </p>
+        <p>
+          Over time, the silence became more noticeable. I confronted moments of
+          boredom that I normally never allow myself to experience. I
+          rediscovered the slowness of my own thoughts — unedited, unfiltered,
+          not chopped into 15-second fragments. I felt both relief and
+          discomfort. Relief because I finally understood how much noise I had
+          been absorbing; discomfort because my mind kept craving the rapid
+          dopamine TikTok provides.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Concept Behind This Artwork</h2>
+        <p>
+          I chose to express my strike experience through a digital artwork
+          built as a webpage — a medium inherently tied to the same digital
+          ecosystem that my strike resisted. The flowing gradient background
+          represents the constant, shifting information landscape. The typing
+          effect symbolizes the way my thoughts felt during the strike: slower,
+          deliberate, returning to a natural pace instead of the fast-scrolling
+          rhythm of TikTok.
+        </p>
+        <p>
+          Instead of generating aesthetic images through AI (which would
+          contradict the purpose of reflecting on media use), I intentionally
+          built the piece through simple HTML and CSS. This decision symbolizes
+          stepping away from automated convenience and engaging directly with
+          digital creation in a hands-on, almost meditative way — counter to the
+          passive consumption encouraged by most platforms.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Artist's Statement</h2>
+        <p>
+          This webpage is both a documentation and a metaphor. It translates my
+          media strike experience into a digital form while remaining self-aware
+          of the contradiction: using digital tools to reflect on digital
+          absence. The project captures the tension between wanting to
+          disconnect and living in a world built around screens. The minimalist
+          style mirrors the quietness I rediscovered during the strike, while
+          the constantly shifting background echoes the instability of modern
+          attention shaped by media platforms.
+        </p>
+        <p>
+          Ultimately, this artwork serves as a reminder of how much space
+          digital media occupies in my life — not just physically on the screen,
+          but mentally and emotionally. Creating this webpage was not only
+          expression, but confrontation. In the absence of TikTok, I filled the
+          empty space with intentional creation rather than algorithmic
+          consumption.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const text = `Silence isn't silent — not when you're used to constant noise.
+
+During the 48-hour media strike, I discovered that my mind had a rhythm,
+and TikTok had been playing the metronome.`;
+
+      let index = 0;
+
+      function typeWriter() {
+        if (index < text.length) {
+          document.getElementById("typingText").innerHTML += text.charAt(index);
+          index++;
+          setTimeout(typeWriter, 40);
+        }
+      }
+      typeWriter();
+    </script>
+  </body>
+</html>
